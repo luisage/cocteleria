@@ -445,7 +445,7 @@
   }
 
   .tags {
-    margin-bottom: 30px;
+    display: none;
   }
 
   .ctas {
