@@ -1,0 +1,169 @@
+.section {
+  background: var(--melocoton);
+  padding: 120px clamp(24px, 6vw, 100px);
+  overflow: hidden;
+}
+
+.inner {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+/* ─── Left: text ─────────────────────────────────────────────────────────── */
+.textCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.eyebrow {
+  color: var(--coral);
+  margin-bottom: 24px;
+}
+
+.title {
+  font-family: var(--font-bodoni), "Bodoni Moda", serif;
+  font-weight: 600;
+  font-size: clamp(36px, 4vw, 64px);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  color: var(--espresso);
+  text-wrap: balance;
+  margin-bottom: 32px;
+}
+
+.title em {
+  font-style: italic;
+  font-weight: 500;
+  background: linear-gradient(100deg, var(--mandarina), var(--coral));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 48px;
+}
+
+.body p {
+  font-size: clamp(15px, 1.1vw, 17px);
+  line-height: 1.75;
+  color: var(--caramelo);
+  max-width: 52ch;
+}
+
+.body p:first-child {
+  color: var(--espresso);
+  font-weight: 500;
+}
+
+.stats {
+  display: flex;
+  gap: 36px;
+  padding-top: 36px;
+  border-top: 1px solid rgba(61, 43, 31, 0.14);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.statNum {
+  font-family: var(--font-bodoni), serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--coral);
+  line-height: 1;
+}
+
+.statLabel {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--caramelo);
+}
+
+/* ─── Right: images ──────────────────────────────────────────────────────── */
+.imageCol {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 16px;
+  height: 620px;
+}
+
+.imgMain {
+  position: relative;
+  border-radius: 3px;
+  overflow: hidden;
+  flex: 1;
+}
+
+.imgSecondary {
+  position: relative;
+  height: 180px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.imgMain img,
+.imgSecondary img {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.8s var(--ease);
+}
+
+.imgMain:hover img,
+.imgSecondary:hover img {
+  transform: scale(1.04);
+}
+
+/* Decorative corner tag */
+.tag {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  z-index: 2;
+  background: rgba(8, 8, 11, 0.72);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 250, 244, 0.12);
+  padding: 10px 16px;
+  border-radius: 3px;
+}
+
+.tagText {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--limoncello);
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .inner {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+
+  .imageCol {
+    height: 480px;
+    order: -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .section { padding: 80px clamp(20px, 5vw, 40px); }
+  .imageCol { height: 360px; }
+  .imgSecondary { height: 130px; }
+  .stats { gap: 24px; flex-wrap: wrap; }
+}

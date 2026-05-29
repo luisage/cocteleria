@@ -1,0 +1,218 @@
+.section {
+  background: #0c0806;
+  padding: 120px clamp(24px, 6vw, 100px);
+  overflow: hidden;
+}
+
+.inner {
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+/* ─── Header ─────────────────────────────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 80px;
+}
+
+.eyebrow {
+  color: var(--limoncello);
+  margin-bottom: 18px;
+}
+
+.title {
+  font-family: var(--font-bodoni), serif;
+  font-weight: 600;
+  font-size: clamp(32px, 3.8vw, 58px);
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  color: var(--marfil);
+}
+
+/* ─── Cards grid ─────────────────────────────────────────────────────────── */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 64px;
+}
+
+.card {
+  background: rgba(255, 250, 244, 0.03);
+  border: 1px solid rgba(255, 250, 244, 0.07);
+  border-radius: 3px;
+  padding: 28px 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: border-color 0.4s var(--ease), background 0.4s var(--ease);
+}
+
+.card:hover {
+  border-color: rgba(242, 107, 58, 0.25);
+  background: rgba(242, 107, 58, 0.03);
+}
+
+.iconWrap {
+  width: 42px;
+  height: 42px;
+  background: rgba(242, 107, 58, 0.1);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--coral);
+}
+
+.cardLabel {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--limoncello);
+}
+
+.cardContent {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.cardMain {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--marfil);
+  line-height: 1.4;
+}
+
+.cardSub {
+  font-size: 12.5px;
+  color: rgba(255, 250, 244, 0.45);
+  line-height: 1.5;
+}
+
+.cardLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--coral);
+  text-decoration: none;
+  transition: gap 0.3s var(--ease);
+}
+
+.cardLink:hover { gap: 10px; }
+
+/* ─── Hours table ────────────────────────────────────────────────────────── */
+.hours {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hourRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.hourDay { color: rgba(255, 250, 244, 0.55); }
+.hourTime { color: var(--marfil); font-weight: 500; }
+
+/* ─── Social icons ───────────────────────────────────────────────────────── */
+.socials {
+  display: flex;
+  gap: 12px;
+}
+
+.socialLink {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 250, 244, 0.14);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 250, 244, 0.55);
+  text-decoration: none;
+  transition: all 0.3s var(--ease);
+}
+
+.socialLink:hover {
+  border-color: var(--coral);
+  color: var(--coral);
+  background: rgba(242, 107, 58, 0.06);
+}
+
+/* ─── Banner image ───────────────────────────────────────────────────────── */
+.banner {
+  position: relative;
+  height: 260px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.banner img {
+  object-fit: cover;
+  object-position: center 30%;
+  transition: transform 0.8s var(--ease);
+}
+
+.banner:hover img { transform: scale(1.03); }
+
+.bannerOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(8, 8, 11, 0.7) 0%,
+    rgba(8, 8, 11, 0) 60%
+  );
+  z-index: 1;
+}
+
+.bannerText {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(24px, 4vw, 60px);
+}
+
+.bannerTitle {
+  font-family: var(--font-bodoni), serif;
+  font-size: clamp(22px, 3vw, 40px);
+  font-weight: 600;
+  color: var(--marfil);
+  line-height: 1.15;
+}
+
+.bannerTitle em {
+  font-style: italic;
+  background: linear-gradient(100deg, var(--mandarina), var(--coral));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .section { padding: 80px clamp(20px, 5vw, 40px); }
+  .header { flex-direction: column; align-items: flex-start; }
+  .cards { grid-template-columns: 1fr; }
+  .banner { height: 200px; }
+}

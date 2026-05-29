@@ -1,0 +1,196 @@
+.section {
+  background: #06060a;
+  padding: 120px clamp(24px, 6vw, 100px);
+  overflow: hidden;
+}
+
+/* ─── Header ─────────────────────────────────────────────────────────────── */
+.header {
+  max-width: 1300px;
+  margin: 0 auto 72px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.eyebrow {
+  color: var(--limoncello);
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.title {
+  font-family: var(--font-bodoni), serif;
+  font-weight: 600;
+  font-size: clamp(34px, 4vw, 62px);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  color: var(--marfil);
+  margin-bottom: 16px;
+}
+
+.title em {
+  font-style: italic;
+  font-weight: 500;
+  background: linear-gradient(100deg, var(--mandarina), var(--coral));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.sub {
+  font-size: clamp(14px, 1.1vw, 16px);
+  color: rgba(255, 250, 244, 0.5);
+  max-width: 42ch;
+  line-height: 1.6;
+}
+
+/* ─── Grid ───────────────────────────────────────────────────────────────── */
+.grid {
+  max-width: 1300px;
+  margin: 0 auto 64px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* ─── Card ───────────────────────────────────────────────────────────────── */
+.card {
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 250, 244, 0.03);
+  border: 1px solid rgba(255, 250, 244, 0.07);
+  border-radius: 3px;
+  overflow: hidden;
+  transition: border-color 0.4s var(--ease), transform 0.4s var(--ease),
+    box-shadow 0.4s var(--ease);
+  cursor: default;
+}
+
+.card:hover {
+  border-color: rgba(242, 107, 58, 0.3);
+  transform: translateY(-6px);
+  box-shadow: 0 24px 60px -16px rgba(242, 107, 58, 0.18);
+}
+
+.imgWrap {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
+
+.imgWrap img {
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.7s var(--ease);
+}
+
+.card:hover .imgWrap img { transform: scale(1.06); }
+
+.badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: var(--coral);
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 5px 11px;
+  border-radius: 2px;
+}
+
+.cardBody {
+  padding: 22px 24px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.cardName {
+  font-family: var(--font-bodoni), serif;
+  font-weight: 600;
+  font-size: 19px;
+  color: var(--marfil);
+  letter-spacing: 0.01em;
+}
+
+.cardIngredients {
+  font-size: 12.5px;
+  color: rgba(255, 250, 244, 0.48);
+  line-height: 1.5;
+  flex: 1;
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 250, 244, 0.07);
+  margin-top: 4px;
+}
+
+.cardPrice {
+  font-family: var(--font-bodoni), serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--mandarina);
+}
+
+.cardTag {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 250, 244, 0.35);
+}
+
+/* ─── Bottom CTA ─────────────────────────────────────────────────────────── */
+.cta {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+}
+
+.ctaBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-hanken), sans-serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--marfil);
+  border: 1px solid rgba(255, 250, 244, 0.25);
+  background: transparent;
+  padding: 15px 32px;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: all 0.35s var(--ease);
+  cursor: pointer;
+}
+
+.ctaBtn:hover {
+  border-color: var(--coral);
+  background: var(--coral);
+  color: #fff;
+}
+
+.ctaBtn svg { transition: transform 0.35s var(--ease); }
+.ctaBtn:hover svg { transform: translateX(4px); }
+
+/* ─── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .section { padding: 80px clamp(20px, 5vw, 40px); }
+  .grid { grid-template-columns: 1fr; gap: 16px; }
+}
