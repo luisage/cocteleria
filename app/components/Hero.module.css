@@ -402,6 +402,11 @@
 
 /* ─── Responsive: mobile ─────────────────────────────────────────────────── */
 @media (max-width: 768px) {
+  .media video,
+  .media img {
+    object-position: 66% center;
+  }
+
   .scrim {
     background: linear-gradient(
       0deg,
